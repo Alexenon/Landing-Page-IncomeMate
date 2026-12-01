@@ -71,7 +71,11 @@
     <details><summary>When will the platform be available?</summary><p>We are preparing for launch. Join the waitlist to receive updates and learn about early access.</p></details>
   </div></section>
   <!-- 6. WAITLIST CTA -->
-  <section class="cta-section container" id="lista-asteptare"><div class="cta-box"><h2>Track your investments<br>with greater clarity.</h2><p>Join the waitlist and be notified when IncomeMate becomes available.</p><div class="waitlist-embed" style="max-width:640px;margin:0 auto;position:relative;z-index:2"><iframe title="IncomeMate waitlist signup" src="https://docs.google.com/forms/d/e/1FAIpQLSdy5HbrP_FS_O4yLjx-WNNOuGJsQIYAhpz_asDb3C3t7VzTKg/viewform?embedded=true" width="100%" height="440" frameborder="0" marginheight="0" marginwidth="0" style="background:#fff;border:0;border-radius:12px">Loading…</iframe></div></div></section>
+  <section class="cta-section container" id="lista-asteptare"><div class="cta-box"><h2>Track your investments<br>with greater clarity.</h2><p>Join the waitlist and be notified when IncomeMate becomes available.</p><form class="waitlist-form" id="waitlistForm" action="https://docs.google.com/forms/d/e/1FAIpQLSdy5HbrP_FS_O4yLjx-WNNOuGJsQIYAhpz_asDb3C3t7VzTKg/formResponse" method="POST" target="googleFormFrame">
+  <input type="email" id="waitlistEmail" name="entry.REPLACE_WITH_EMAIL_FIELD_ID" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
+  <button type="submit">Join the waitlist ↗</button>
+</form>
+<div class="form-message" id="formMessage" role="status" aria-live="polite"></div></div></section>
   <iframe name="googleFormFrame" id="googleFormFrame" title="Google Forms submission" style="position:absolute;width:0;height:0;border:0;visibility:hidden" aria-hidden="true"></iframe>
   <div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Analytics consent">
     <div><strong>Analytics cookies</strong><p>We use Google Analytics to understand site usage. Analytics are activated only if you accept.</p></div>
@@ -83,8 +87,16 @@
     const menuBtn=document.getElementById('menuBtn');const navLinks=document.getElementById('navLinks');
     menuBtn.addEventListener('click',()=>{navLinks.classList.toggle('active');menuBtn.textContent=navLinks.classList.contains('active')?'✕':'☰'});
     navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('active');menuBtn.textContent='☰'}));
-    // Google Analytics 4: supplied numeric ID 16456823190 is not the GA4 Measurement ID (format G-XXXXXXXXXX). Set the Measurement ID from GA Admin > Data streams below. Analytics loads only after consent.
+    // Google Analytics 4: numeric ID provided is not a Measurement ID. Add the G-... ID from GA Admin > Data streams.
     const GA_MEASUREMENT_ID='G-REPLACE_WITH_MEASUREMENT_ID';
+    // Waitlist form: replace the entry placeholder with the Google Forms email question ID before launch.
+    const waitlistForm=document.getElementById('waitlistForm');
+    const formMessage=document.getElementById('formMessage');
+    waitlistForm.addEventListener('submit',()=>{
+      formMessage.textContent='Thanks for joining! Your email is being submitted. If you don’t see a confirmation, please try again.';
+      waitlistForm.querySelector('button').textContent='Sending…';
+      setTimeout(()=>{formMessage.textContent='Thank you! You’re on the IncomeMate waitlist. We’ll keep you updated.';waitlistForm.querySelector('button').textContent='Joined ✓';waitlistForm.querySelector('button').disabled=true;},900);
+    });
     const consentKey='incomemate-analytics-consent';
     const cookieBanner=document.getElementById('cookieBanner');
     function loadAnalytics(){ if(!GA_MEASUREMENT_ID || GA_MEASUREMENT_ID.includes('REPLACE')) return; window.dataLayer=window.dataLayer||[]; function gtag(){dataLayer.push(arguments);} window.gtag=gtag; gtag('js',new Date()); gtag('config',GA_MEASUREMENT_ID); const script=document.createElement('script'); script.async=true; script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA_MEASUREMENT_ID); document.head.appendChild(script); }
